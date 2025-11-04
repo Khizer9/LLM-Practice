@@ -72,7 +72,6 @@ export default function Home() {
       });
       const data = await res.json();
       const reply = data.message || "No response received.";
-
       setChats((prevChats) =>
         prevChats.map((chat) =>
           chat.id === activeChat.id
@@ -80,8 +79,8 @@ export default function Home() {
                 ...chat,
                 messages: [...chat.messages, { role: "assistant", content: reply } as Message],
                 title:
-                  chat.messages.length === 0
-                    ? userPrompt.slice(0, 30) + "..."
+                  chat.messages.length > 0
+                    ? chat.messages?.[0]?.content?.slice(0, 30) + "..."
                     : chat.title,
               }
             : chat
@@ -92,13 +91,17 @@ export default function Home() {
     }
   };
 
+  console.log(prompt, "prompt");
+
+  console.log(chats, "chats")
+
   return (
     <main className="flex min-h-screen bg-gray-50">
       {/* 🧭 Sidebar */}
       <aside className="w-64 bg-white border-r border-gray-200 p-4 flex flex-col">
         <button
           onClick={handleNewChat}
-          className="bg-blue-500 text-white rounded-lg py-2 mb-4 hover:bg-blue-600 transition"
+          className="bg-blue-500 text-white rounded-lg py-2 mb-4 hover:bg-blue-600 transition cursor-pointer"
         >
           + New Chat
         </button>
@@ -149,7 +152,7 @@ export default function Home() {
               />
               <button
                 type="submit"
-                className="bg-blue-500 text-white rounded-xl px-6 py-2 font-medium hover:bg-blue-600 transition"
+                className="bg-blue-500 text-white rounded-xl px-6 py-2 font-medium hover:bg-blue-600 transition cursor-pointer"
               >
                 Send
               </button>

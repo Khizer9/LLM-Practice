@@ -24,3 +24,28 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* Target the entire scrollbar */
+::-webkit-scrollbar {
+  width: 8px; /* Adjust width for vertical scrollbar */
+  height: 8px; /* Adjust height for horizontal scrollbar */
+}
+
+/* Target the scrollbar track (the background of the scrollbar) */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px; /* Rounded corners for the track */
+}
+
+/* Target the scrollbar thumb (the draggable handle) */
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px; /* Rounded corners for the thumb */
+}
+
+
+/* Style the corner where vertical and horizontal scrollbars meet */
+::-webkit-scrollbar-corner {
+  background: #ccc;
+}
